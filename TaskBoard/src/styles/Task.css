@@ -1,0 +1,29 @@
+.task-buttons button {
+  height: 50px;
+  width: 100%;
+}
+
+.task-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-style: solid;
+  padding: 0.5rem;
+}
+
+.task {
+  border-style: solid;
+  padding: 1rem;
+}
+
+.task.priority-low {
+  background-color: lightblue;
+}
+
+.task.priority-med {
+  background-color: rgb(177, 255, 146);
+}
+
+.task.priority-high {
+  background-color: rgb(255, 126, 126);
+}

@@ -1,0 +1,97 @@
+Bug 1:  Edited object directly:     
+
+const newTask = { id: generateID(), title, status, priority };
+tasks.push(newTask);
+
+This did not rerender the array to display the changes
+
+Fix:
+
+ setTasks((prev) => [...prev, newTask]);
+
+Used setTasks from useState to change the array which allow a rerender
+
+Bug 2: 
+
+{tasks.map((task) => (
+        <Task
+          task={task}
+          onDelete={onDelete}
+          onMove={onMove}
+        />
+      ))}
+
+When iterating over tasks in the Column component I forgot to add a key to the <Task> compontent and so the console was complaining
+
+Fix:
+
+{tasks.map((task) => (
+        <Task
+	  key={task.id}
+          task={task}
+          onDelete={onDelete}
+          onMove={onMove}
+        />
+      ))}
+
+This fixed the issue: using the task id as a key
+
+Bug 3: 
+
+ const handleSubmit = (e) => {
+
+     
+
+     //Dont allow more than 20 tasks
+    if (tasks.length >= 20) {
+      alert("Cannot add more than 20 tasks!");
+      return;
+    }
+}
+
+I forgot to prevent the default submit functionality and so when I hit add a new task the page was refreshing
+
+Fix: 
+
+added e.preventDefault(); at the top of the handleSubmit function to prevent the default submit functionality
+
+Bug 4: 
+
+Forgot to add a name/id to a form element in all of the form elements of the TaskForm component
+
+Ex: <input
+        type="text"
+        placeholder="Task title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+
+Fix: 
+
+<input
+        type="text"
+        placeholder="Task title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        name={`input-main`}
+      />
+
+Added a name to the input
+
+Bug 5: 
+
+Accidentally caused an infinite loop by calling setCurrId(currId + 1) in the main code, i.e causing each render to call setCurrId which would in turn call it again
+
+ //Hold the prev int id
+  const [currId, setCurrId] = useState(2);
+  //Generate id is used to create a unqiue id for each new entry
+  const [tasks, setTasks] = useState([
+    { id: 0, title: "task_1", status: "to do", priority: "Low" },
+    { id: 1, title: "task_2", status: "doing", priority: "Med" },
+    { id: 2, title: "task_3", status: "done", priority: "High" },
+  ]);
+
+  setCurrId(currId + 1);
+
+
+Fix removed setCurrId to the add function.

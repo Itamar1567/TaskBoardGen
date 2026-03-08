@@ -1,0 +1,12 @@
+.col-container{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.col{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}

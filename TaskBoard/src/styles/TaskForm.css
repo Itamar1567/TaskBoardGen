@@ -1,0 +1,17 @@
+.task-form{
+    display: flex;
+    flex-direction: column;
+}
+
+.task-form input{
+    height: 25px;
+    width: 100%;
+}
+.task-form select{
+    height: 25px;
+    width: 100%;
+}
+.task-form button{
+    height: 50px;
+    width: 100%;
+}
